@@ -23,7 +23,9 @@ const CART_STORAGE_KEY = 'ama_chulli_cart_v1';
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 
 function loadStoredCart(): CartItem[] {
-  if (typeof window === 'undefined') return [];
+  if (typeof window === 'undefined' || !window.localStorage || typeof window.localStorage.getItem !== 'function') {
+    return [];
+  }
   try {
     const raw = window.localStorage.getItem(CART_STORAGE_KEY);
     if (!raw) return [];
@@ -44,7 +46,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      if (window.localStorage && typeof window.localStorage.setItem === 'function') {
+        window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      }
     } catch {
       // Ignore storage quota errors
     }
