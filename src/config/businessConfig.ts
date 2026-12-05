@@ -22,13 +22,13 @@ export const BUSINESS_CONFIG = {
    * Placeholder is used until configured by the business owner.
    */
   whatsapp: {
-    phoneNumber: '910000000000',
-    displayPlaceholder: '+91 00000 00000 (Configure in businessConfig.ts)',
-    isConfigured: false,
+    phoneNumber: '919110416677',
+    displayPlaceholder: '+91 91104 16677',
+    isConfigured: true,
   },
 
   contact: {
-    phoneDisplay: '+91 00000 00000 (Placeholder – Configure before launch)',
+    phoneDisplay: '+91 91104 16677',
     email: 'orders@amachulli-placeholder.example',
     kitchenAddress: 'Cloud Kitchen Hub – Configure Locality & Street Address, Bhubaneswar, Odisha',
     operatingHours: 'Lunch: 11:30 AM – 3:30 PM | Dinner: 7:00 PM – 10:30 PM (Daily)',
