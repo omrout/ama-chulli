@@ -19,12 +19,24 @@ describe('AMA CHULLI App Integration', () => {
       screen.getByText(/ଓଡ଼ିଶାର ଅସଲି ସ୍ୱାଦ, ଏବେ ଆପଣଙ୍କ ଘରେ।/),
     ).toBeInTheDocument();
 
-    // Beverages filter shows Chaas and hides Odia Mutton Curry in the interactive menu section
+    // Beverages filter shows Chaas and Jaljira
     const beveragesTab = screen.getByRole('tab', { name: 'Beverages' });
     fireEvent.click(beveragesTab);
 
     expect(screen.getByText('Chaas')).toBeInTheDocument();
     expect(screen.getByText('Jaljira')).toBeInTheDocument();
+
+    // Pithas filter shows Manda Pitha, Kakara Pitha, Muan Pitha, and Stuffed Idli
+    const pithasTab = screen.getByRole('tab', { name: 'Pithas & Snacks' });
+    fireEvent.click(pithasTab);
+
+    expect(screen.getAllByText('Manda Pitha').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Kakara Pitha').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Muan Pitha').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Stuffed Idli').length).toBeGreaterThan(0);
+
+    // Traditional Odia Veg Thali lists its specified accompaniments
+    expect(screen.getByText(/Badi Chura, Pampada, Salad, Alu Chakata/i)).toBeInTheDocument();
   });
 
   it('adds items to cart, updates quantities, and generates WhatsApp order on checkout', () => {

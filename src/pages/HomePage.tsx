@@ -32,6 +32,7 @@ const FILTER_OPTIONS: { key: MenuFilter; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'non-veg', label: 'Non-Veg' },
   { key: 'veg', label: 'Veg' },
+  { key: 'pitha', label: 'Pithas & Snacks' },
   { key: 'beverages', label: 'Beverages' },
 ];
 
@@ -80,6 +81,7 @@ export function HomePage() {
     if (activeFilter === 'all') return true;
     if (activeFilter === 'non-veg') return item.dietary === 'non-veg';
     if (activeFilter === 'veg') return item.dietary === 'veg';
+    if (activeFilter === 'pitha') return item.category === 'pitha';
     if (activeFilter === 'beverages') return item.category === 'beverages';
     return true;
   });

@@ -116,6 +116,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/menu?filter=pitha" className="transition hover:text-[#D9A441]">
+                  Traditional Pithas
+                </Link>
+              </li>
+              <li>
                 <Link to="/menu?filter=beverages" className="transition hover:text-[#D9A441]">
                   Traditional Beverages
                 </Link>

@@ -27,8 +27,8 @@ describe('orderUtils', () => {
   });
 
   it('calculates subtotal, delivery charge, tax, and grand total accurately', () => {
-    const mutton = MENU_ITEMS[0]; // 349
-    const chaas = MENU_ITEMS[5]; // 69
+    const mutton = MENU_ITEMS.find((i) => i.id === 'odia-mutton-curry')!; // 349
+    const chaas = MENU_ITEMS.find((i) => i.id === 'chaas')!; // 69
     const cart: CartItem[] = [
       { item: mutton, quantity: 1 },
       { item: chaas, quantity: 2 },

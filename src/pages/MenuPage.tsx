@@ -11,6 +11,7 @@ const FILTER_TABS: { key: MenuFilter; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'non-veg', label: 'Non-Veg' },
   { key: 'veg', label: 'Veg' },
+  { key: 'pitha', label: 'Pithas & Snacks' },
   { key: 'beverages', label: 'Beverages' },
 ];
 
@@ -37,11 +38,13 @@ export function MenuPage() {
     if (activeFilter === 'all') return true;
     if (activeFilter === 'non-veg') return item.dietary === 'non-veg';
     if (activeFilter === 'veg') return item.dietary === 'veg';
+    if (activeFilter === 'pitha') return item.category === 'pitha';
     if (activeFilter === 'beverages') return item.category === 'beverages';
     return true;
   });
 
   const mainCourseItems = filteredItems.filter((item) => item.category === 'main-course');
+  const pithaItems = filteredItems.filter((item) => item.category === 'pitha');
   const beverageItems = filteredItems.filter((item) => item.category === 'beverages');
 
   return (
@@ -129,7 +132,26 @@ export function MenuPage() {
             </div>
           )}
 
-          {/* Category B: Beverages */}
+          {/* Category B: Traditional Odia Pithas & Snacks */}
+          {pithaItems.length > 0 && (
+            <div className="mt-14">
+              <div className="mb-6">
+                <h2 className="font-display text-2xl font-bold text-[#29251F] sm:text-3xl">
+                  Traditional Odia Pithas & Snacks
+                </h2>
+                <p className="mt-1 text-sm text-[#645B50]">
+                  Handcrafted festive pithas and steamed homestyle snacks made with coconut, jaggery, and rice flour.
+                </p>
+              </div>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {pithaItems.map((item) => (
+                  <MenuCard key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Category C: Beverages */}
           {beverageItems.length > 0 && (
             <div className="mt-14">
               <div className="mb-6">

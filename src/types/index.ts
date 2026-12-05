@@ -1,8 +1,8 @@
-export type DishCategory = 'main-course' | 'beverages' | 'thali';
+export type DishCategory = 'main-course' | 'pitha' | 'beverages' | 'thali';
 
 export type DietaryType = 'veg' | 'non-veg';
 
-export type MenuFilter = 'all' | 'non-veg' | 'veg' | 'beverages';
+export type MenuFilter = 'all' | 'non-veg' | 'veg' | 'pitha' | 'beverages';
 
 export interface MenuItem {
   id: string;
