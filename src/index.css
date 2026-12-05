@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #A8492D;
+  --color-terracotta-dark: #8A3A22;
+  --color-burnt-orange: #C76B35;
+  --color-cream: #FFF6E9;
+  --color-cream-dark: #F4E6D2;
+  --color-mustard: #D9A441;
+  --color-leaf: #526B42;
+  --color-charcoal: #29251F;
+  --color-muted: #645B50;
+
+  --font-sans: "Manrope", "Noto Sans Oriya", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", "Noto Sans Oriya", Georgia, serif;
+  --font-odia: "Noto Sans Oriya", "Manrope", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF6E9;
+    color: #29251F;
+  }
+
+  .font-odia {
+    font-family: var(--font-odia);
+    line-height: 1.5;
+  }
+
+  .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle warm earthen paper grain texture */
+.bg-earthen-texture {
+  background-color: #FFF6E9;
+  background-image: radial-gradient(rgba(168, 73, 45, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle brass/terracotta border accent */
+.border-brass {
+  border-color: rgba(217, 164, 65, 0.35);
+}
+
+/* Tasteful fade-in animation */
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: subtleFadeUp 0.5s ease-out both;
+}
