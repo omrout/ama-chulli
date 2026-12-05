@@ -18,12 +18,12 @@ function spa404FallbackPlugin() {
   };
 }
 
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/ama-chulli/' : '/',
+export default defineConfig({
+  base: '/',
   plugins: [react(), tailwindcss(), spa404FallbackPlugin()],
   test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
   },
-}));
+});

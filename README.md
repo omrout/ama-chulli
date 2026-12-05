@@ -95,7 +95,7 @@ This repository uses two branches:
 1. In GitHub repository **Settings → Pages**:
    - **Source**: `Deploy from a branch`
    - **Branch**: `website` / `(root)`
-2. Whenever changes are pushed to `main`, [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically runs tests, builds the static bundle with `/ama-chulli/` base path, and publishes `dist/` to the `website` branch.
+2. Whenever changes are pushed to `main`, [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically runs tests, builds the static bundle with root `/` base path (for custom domain `amachuli.in` via `public/CNAME`), and publishes `dist/` to the `website` branch.
 
 ### Manual Publish to `website` Branch
 If you want to publish a local build manually:
