@@ -25,6 +25,7 @@ import {
   THALI_SPECIALS,
 } from '../data/menu';
 import type { MenuFilter } from '../types';
+import { assetUrl } from '../utils/assetUrl';
 import { formatInr } from '../utils/orderUtils';
 
 const FILTER_OPTIONS: { key: MenuFilter; label: string }[] = [
@@ -58,12 +59,12 @@ const WHY_CHOOSE_FEATURES = [
 ];
 
 const GALLERY_IMAGES = [
-  { src: '/images/mutton-curry.jpg', alt: 'Odia Mutton Curry in earthen bowl' },
-  { src: '/images/macha-besara.jpg', alt: 'Macha Besara mustard fish curry' },
-  { src: '/images/odia-thali.jpg', alt: 'Traditional Odia Thali on brass kansa plate' },
-  { src: '/images/dahi-baigana.jpg', alt: 'Dahi Baigana tempered with mustard and curry leaves' },
-  { src: '/images/chaas.jpg', alt: 'Spiced buttermilk Chaas in clay kulhad' },
-  { src: '/images/lassi.jpg', alt: 'Creamy yoghurt Lassi garnished with pistachios' },
+  { src: assetUrl('/images/mutton-curry.jpg'), alt: 'Odia Mutton Curry in earthen bowl' },
+  { src: assetUrl('/images/macha-besara.jpg'), alt: 'Macha Besara mustard fish curry' },
+  { src: assetUrl('/images/odia-thali.jpg'), alt: 'Traditional Odia Thali on brass kansa plate' },
+  { src: assetUrl('/images/dahi-baigana.jpg'), alt: 'Dahi Baigana tempered with mustard and curry leaves' },
+  { src: assetUrl('/images/chaas.jpg'), alt: 'Spiced buttermilk Chaas in clay kulhad' },
+  { src: assetUrl('/images/lassi.jpg'), alt: 'Creamy yoghurt Lassi garnished with pistachios' },
 ];
 
 export function HomePage() {
@@ -94,7 +95,7 @@ export function HomePage() {
       <section className="relative overflow-hidden bg-[#29251F] text-[#FFF6E9]">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-odia-spread.jpg"
+            src={assetUrl('/images/hero-odia-spread.jpg')}
             alt="Traditional Odia feast featuring Mutton Curry, Macha Besara, Dalma, steamed rice, and Dahi Baigana beside an earthen chulha"
             className="h-full w-full object-cover object-center opacity-50"
           />
@@ -237,7 +238,7 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-[#D9A441]/30 shadow-2xl">
                 <img
-                  src="/images/odia-thali.jpg"
+                  src={assetUrl('/images/odia-thali.jpg')}
                   alt="Traditional Odia Thali served on brass kansa plate with rice, Dalma, vegetables, and accompaniments"
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
@@ -435,7 +436,7 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-2xl border border-[#29251F]/10 shadow-lg">
                 <img
-                  src="/images/story-chulha-cooking.jpg"
+                  src={assetUrl('/images/story-chulha-cooking.jpg')}
                   alt="Traditional Odia earthen chulha with clay handi pot and authentic spices"
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"

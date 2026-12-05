@@ -1,6 +1,7 @@
 import { Flame, Heart, ShieldCheck, UtensilsCrossed } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 const PILLARS = [
   {
@@ -53,7 +54,7 @@ export function AboutPage() {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-[#29251F]/10 shadow-lg">
                 <img
-                  src="/images/story-chulha-cooking.jpg"
+                  src={assetUrl('/images/story-chulha-cooking.jpg')}
                   alt="Traditional Odia earthen chulha with clay cooking pot and spices"
                   className="aspect-[4/3] w-full object-cover"
                 />

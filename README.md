@@ -85,6 +85,28 @@ serviceablePinCodes: [
 
 ---
 
+## GitHub Pages Hosting (`main` + `website` branches)
+
+This repository uses two branches:
+- `main`: Full source code, assets, tests, and GitHub Actions workflow.
+- `website`: Built static site (`dist/` output) for GitHub Pages hosting.
+
+### Initial / Automatic Setup
+1. In GitHub repository **Settings → Pages**:
+   - **Source**: `Deploy from a branch`
+   - **Branch**: `website` / `(root)`
+2. Whenever changes are pushed to `main`, [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically runs tests, builds the static bundle with `/ama-chulli/` base path, and publishes `dist/` to the `website` branch.
+
+### Manual Publish to `website` Branch
+If you want to publish a local build manually:
+```bash
+npm run build
+touch dist/.nojekyll
+git subtree split --prefix dist -b website-tmp # or push dist via worktree
+```
+
+---
+
 ## Pages Included
 
 1. **Home** (`/`) – Full-width hero, Bestsellers, Interactive Menu filter, Traditional Odia Thali, Today's Specials, Customer Favourites, Our Story, Why Choose AMA CHULLI, Delivery PIN Checker, Demo Testimonials, Social Gallery, and FAQ.
