@@ -59,7 +59,8 @@ export function calculateOrderTotals(items: CartItem[]): OrderTotals {
 export function checkPinCodeServiceability(rawPinCode: string): PinCheckResult {
   const cleaned = rawPinCode.trim();
   const isValidFormat = /^\d{6}$/.test(cleaned);
-  const { estimatedDeliveryTime, serviceablePinCodes } = BUSINESS_CONFIG.delivery;
+  const { estimatedDeliveryTime, serviceablePinCodes, serviceablePinPrefixes } =
+    BUSINESS_CONFIG.delivery;
 
   if (!isValidFormat) {
     return {
@@ -82,11 +83,22 @@ export function checkPinCodeServiceability(rawPinCode: string): PinCheckResult {
     };
   }
 
+  const prefixMatch = serviceablePinPrefixes.some((prefix) => cleaned.startsWith(prefix));
+  if (prefixMatch) {
+    return {
+      isValidFormat: true,
+      isServiceable: true,
+      areaName: 'Local Delivery Zone',
+      estimatedTime: estimatedDeliveryTime,
+      message: `Yes! We deliver to PIN code ${cleaned} in ${estimatedDeliveryTime}.`,
+    };
+  }
+
   return {
     isValidFormat: true,
     isServiceable: false,
     estimatedTime: estimatedDeliveryTime,
-    message: `Sorry, we do not deliver to PIN code ${cleaned} yet. Please check our local serviceable PIN codes or contact us on WhatsApp.`,
+    message: `PIN code ${cleaned} is outside our standard local delivery zone. You can still confirm availability with us on WhatsApp.`,
   };
 }
 

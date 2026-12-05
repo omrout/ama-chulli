@@ -49,8 +49,10 @@ export const BUSINESS_CONFIG = {
     taxRatePercent: 5,
     /** Local cloud kitchen delivery zone note (never claims nationwide delivery) */
     coverageNote:
-      'We currently deliver fresh hot meals within select local neighbourhoods around our cloud kitchen.',
-    /** Configurable list of serviceable local PIN codes */
+      'We currently deliver fresh hot meals within Bhubaneswar and nearby local Odisha neighbourhoods around our cloud kitchen.',
+    /** Configurable local PIN code prefixes (e.g. 751xxx Bhubaneswar, 752xxx Khordha, 753xxx Cuttack) */
+    serviceablePinPrefixes: ['751', '752', '753'],
+    /** Configurable list of named serviceable local PIN codes */
     serviceablePinCodes: [
       { pinCode: '751001', areaName: 'Unit 1 / Bapuji Nagar / Master Canteen' },
       { pinCode: '751002', areaName: 'Unit 2 / Ashok Nagar / Station Square' },

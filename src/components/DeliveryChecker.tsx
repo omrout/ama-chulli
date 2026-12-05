@@ -44,9 +44,16 @@ export function DeliveryChecker() {
                 <input
                   type="text"
                   inputMode="numeric"
-                  maxLength={6}
                   value={pinInput}
-                  onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ''))}
+                  onChange={(e) => {
+                    const next = e.target.value.replace(/\D/g, '').slice(0, 6);
+                    setPinInput(next);
+                    if (next.length === 6) {
+                      setResult(checkPinCodeServiceability(next));
+                    } else {
+                      setResult(null);
+                    }
+                  }}
                   placeholder="Enter 6-digit PIN code (e.g. 751007)"
                   aria-label="Enter 6-digit PIN code"
                   className="w-full rounded-lg border border-[#29251F]/20 bg-white py-3 pr-4 pl-10 text-sm font-medium text-[#29251F] placeholder:text-[#645B50]/70 focus:border-[#A8492D] focus:ring-2 focus:ring-[#A8492D]/20 focus:outline-none"

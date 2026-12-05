@@ -63,6 +63,10 @@ describe('orderUtils', () => {
     expect(serviceable.isServiceable).toBe(true);
     expect(serviceable.areaName).toContain('Saheed Nagar');
 
+    const localPrefix = checkPinCodeServiceability('751019');
+    expect(localPrefix.isValidFormat).toBe(true);
+    expect(localPrefix.isServiceable).toBe(true);
+
     const unserviceable = checkPinCodeServiceability('110001');
     expect(unserviceable.isValidFormat).toBe(true);
     expect(unserviceable.isServiceable).toBe(false);

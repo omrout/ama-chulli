@@ -306,10 +306,11 @@ export function CheckoutPage() {
                         id="pinCode"
                         type="text"
                         inputMode="numeric"
-                        maxLength={6}
                         required
                         value={customer.pinCode}
-                        onChange={(e) => updateField('pinCode', e.target.value.replace(/\D/g, ''))}
+                        onChange={(e) =>
+                          updateField('pinCode', e.target.value.replace(/\D/g, '').slice(0, 6))
+                        }
                         placeholder="6-digit PIN (e.g. 751007)"
                         className="mt-1.5 w-full rounded-lg border border-[#29251F]/20 px-3.5 py-2.5 text-sm focus:border-[#A8492D] focus:outline-none"
                       />
